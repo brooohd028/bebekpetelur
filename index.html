@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUMdes Gunung Mulia - Telur Bebek Asli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffeb3b;
+        }
+
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1589287639945-8c8d6e4f810c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: #ff5722;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e64a19;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: #2e7d32;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-img {
+            flex: 1;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .products {
+            background-color: #f5f5f5;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 1rem;
+            color: #2e7d32;
+        }
+
+        .order-steps {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .step {
+            text-align: center;
+            flex-basis: 20%;
+            padding: 1rem;
+        }
+
+        .step i {
+            font-size: 2.5rem;
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial {
+            background-color: #e8f5e9;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            flex-basis: calc(33% - 2rem);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ffeb3b;
+        }
+
+        footer {
+            background-color: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffeb3b;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .order-steps {
+                flex-direction: column;
+            }
+
+            .step {
+                flex-basis: 100%;
+                margin-bottom: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+            }
+
+            .contact-item {
+                flex-basis: 100%;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">BUMdes Gunung Mulia</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#products">Produk</a></li>
+                    <li><a href="#order">Cara Pesan</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Telur Bebek Segar & Berkualitas</h1>
+            <p>Dari Peternakan Organik BUMdes Gunung Mulia</p>
+            <a href="#order" class="btn">Pesan Sekarang</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Kami</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Keunggulan BUMdes Gunung Mulia</h3>
+                    <p>Kami adalah Badan Usaha Milik Desa (BUMdes) yang bergerak di bidang peternakan bebek dengan komitmen memberikan produk berkualitas tinggi.</p>
+                    <p>Dengan pengalaman bertahun-tahun dalam budidaya bebek, kami menjamin telur yang Anda dapatkan segar, sehat, dan bebas bahan kimia berbahaya.</p>
+                    <p>Visi kami adalah menjadi penyedia telur bebek organik terbaik di wilayah ini dengan mempertahankan keseimbangan ekologi dan ekonomi lokal.</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1590727264967-1c6217517007?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Peternakan Bebek">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Produk Kami</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1578832925837-aae25f5d4e54?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Telur Bebek Biasa">
+                    <div class="product-info">
+                        <h3>Telur Bebek Biasa</h3>
+                        <p>Telur bebek segar langsung dari kandang dengan kualitas premium.</p>
+                        <p class="price">Rp 25.000/kg</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1603515393890-7e9e5c9c8b8a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Telur Bebek Organik">
+                    <div class="product-info">
+                        <h3>Telur Bebek Organik</h3>
+                        <p>Telur dari bebek yang diberi makanan organik tanpa pestisida atau hormon.</p>
+                        <p class="price">Rp 35.000/kg</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Telur Bebek Premium">
+                    <div class="product-info">
+                        <h3>Telur Bebek Premium</h3>
+                        <p>Telur dengan ukuran besar dan kandungan nutrisi lebih tinggi.</p>
+                        <p class="price">Rp 40.000/kg</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Steps Section -->
+    <section id="order" class="order">
+        <div class="container">
+            <h2 class="section-title">Cara Pesan</h2>
+            <div class="order-steps">
+                <div class="step">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Pilih Jenis Telur</h3>
+                    <p>Pilih jenis telur sesuai kebutuhan Anda dari tiga varian yang tersedia.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Tambah ke Keranjang</h3>
+                    <p>Masukkan jumlah telur yang ingin Anda beli dan tambahkan ke keranjang.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-user-edit"></i>
+                    <h3>Isi Data Pengiriman</h3>
+                    <p>Lengkapi data diri dan alamat pengiriman dengan benar.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Konfirmasi Pesanan</h3>
+                    <p>Periksa kembali detail pesanan sebelum melakukan konfirmasi.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-truck"></i>
+                    <h3>Ambil/Terima Paket</h3>
+                    <p>Tunggu kurir kami mengantarkan paket Anda atau ambil sendiri di tempat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonial">
+        <div class="container">
+            <h2 class="section-title">Testimoni Pelanggan</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"Telur dari BUMdes Gunung Mulia sangat segar dan rasanya enak. Anak-anak saya suka banget!"</p>
+                    <p style="text-align: right; margin-top: 1rem;"><strong>- Ibu Ratna</strong></p>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Kualitas telurnya konsisten dan harga cukup terjangkau. Saya sudah menjadi pelanggan setia selama 2 tahun."</p>
+                    <p style="text-align: right; margin-top: 1rem;"><strong>- Pak Budi</strong></p>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Pelayanannya ramah dan respon cepat. Pengiriman tepat waktu dan telur tetap segar sampai rumah."</p>
+                    <p style="text-align: right; margin-top: 1rem;"><strong>- Bu Lina</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Alamat</h3>
+                    <p>Jl. Raya Gunung Mulia No. 12, Desa Gunung Mulia, Kabupaten Aceh Tengah</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Telepon</h3>
+                    <p>+62 812 3456 7890</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>info@bumdesgunungmulia.id</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 BUMdes Gunung Mulia. Hak Cipta Dilindungi.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple form validation (if you add a contact form)
+        /*
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if(name === '' || email === '' || message === '') {
+                alert('Mohon isi semua field!');
+                return false;
+            }
+            
+            // Here you would typically send the data to your server
+            alert('Terima kasih! Pesan Anda telah dikirim.');
+            this.reset();
+        });
+        */
+    </script>
+</body>
+</html>
